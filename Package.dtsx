@@ -11,8 +11,8 @@
   DTS:LocaleID="16394"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="29"
-  DTS:VersionGUID="{A9E10390-88A8-4EC0-8BE7-2AA5414D6CC3}">
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{4FA5121E-44DD-414D-B067-BD9F9FF7B972}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -67,7 +67,7 @@
                   description="Nombre de la tabla de la base de datos de destino."
                   expressionType="Notify"
                   name="TableOrViewName"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"nucleo"."Cliente"</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dimCliente"</property>
                 <property
                   dataType="System.Int32"
                   description="Especifique el número de filas por lote. El valor predeterminado es 0, que utiliza el mismo tamaño que el búfer interno de SSIS. "
@@ -90,8 +90,8 @@
               <connections>
                 <connection
                   refId="Package\dimCliente\dimCliente.Connections[IDbConnection]"
-                  connectionManagerID="{E5877996-348E-4015-8FFD-078DFBB6E1AD}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-QKLB3IL.BancoDB]"
+                  connectionManagerID="{9185ED63-1951-47CA-888E-B07E63BC64AB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BancoDBdw]"
                   description="Administrador de conexiones administrado"
                   name="IDbConnection" />
               </connections>
@@ -174,19 +174,6 @@
                       dataType="i8"
                       name="OrganizacionId" />
                     <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[RiskGradeId]"
-                      dataType="i8"
-                      name="RiskGradeId" />
-                    <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[EstadoKYC]"
-                      dataType="wstr"
-                      length="16"
-                      name="EstadoKYC" />
-                    <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[AltaEn]"
-                      dataType="dbTimeStamp"
-                      name="AltaEn" />
-                    <externalMetadataColumn
                       refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[SucursalPrincipalId]"
                       dataType="i8"
                       name="SucursalPrincipalId" />
@@ -200,28 +187,10 @@
                       length="64"
                       name="IdExterno" />
                     <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[CreadoEn]"
-                      dataType="dbTimeStamp"
-                      name="CreadoEn" />
-                    <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[CreadoPor]"
+                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[EstadoKYC]"
                       dataType="wstr"
-                      length="64"
-                      name="CreadoPor" />
-                    <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[ModificadoEn]"
-                      dataType="dbTimeStamp"
-                      name="ModificadoEn" />
-                    <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[ModificadoPor]"
-                      dataType="wstr"
-                      length="64"
-                      name="ModificadoPor" />
-                    <externalMetadataColumn
-                      refId="Package\dimCliente\dimCliente.Inputs[Entrada de destino de ADO NET].ExternalColumns[VersionFila]"
-                      dataType="bytes"
-                      length="8"
-                      name="VersionFila" />
+                      length="16"
+                      name="EstadoKYC" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -292,8 +261,8 @@ FROM     nucleo.Cliente</property>
               <connections>
                 <connection
                   refId="Package\dimCliente\Origen de ADO NET.Connections[IDbConnection]"
-                  connectionManagerID="{E5877996-348E-4015-8FFD-078DFBB6E1AD}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-QKLB3IL.BancoDB]"
+                  connectionManagerID="{6B26A152-CC3D-454D-AFF2-1BD4C2E1E1C7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BancoDB]"
                   description="Administrador de conexiones administrado"
                   name="IDbConnection" />
               </connections>
@@ -521,7 +490,7 @@ FROM     nucleo.Cliente</property>
                   description="Nombre de la tabla de la base de datos de destino."
                   expressionType="Notify"
                   name="TableOrViewName"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"DimMoneda"</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."DimMoneda"</property>
                 <property
                   dataType="System.Int32"
                   description="Especifique el número de filas por lote. El valor predeterminado es 0, que utiliza el mismo tamaño que el búfer interno de SSIS. "
@@ -544,8 +513,8 @@ FROM     nucleo.Cliente</property>
               <connections>
                 <connection
                   refId="Package\dimMoneda\DimMoneda.Connections[IDbConnection]"
-                  connectionManagerID="{0D89CDD0-94A7-482B-A70C-6D6CBD5D22E9}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-QKLB3IL.BancoDBdw]"
+                  connectionManagerID="{9185ED63-1951-47CA-888E-B07E63BC64AB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BancoDBdw]"
                   description="Administrador de conexiones administrado"
                   name="IDbConnection" />
               </connections>
@@ -678,8 +647,8 @@ WHERE d.MonedaId IS NULL;</property>
               <connections>
                 <connection
                   refId="Package\dimMoneda\Origen de ADO NET.Connections[IDbConnection]"
-                  connectionManagerID="{E5877996-348E-4015-8FFD-078DFBB6E1AD}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-QKLB3IL.BancoDB]"
+                  connectionManagerID="{6B26A152-CC3D-454D-AFF2-1BD4C2E1E1C7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BancoDB]"
                   description="Administrador de conexiones administrado"
                   name="IDbConnection" />
               </connections>
@@ -835,7 +804,7 @@ WHERE d.MonedaId IS NULL;</property>
                   description="Nombre de la tabla de la base de datos de destino."
                   expressionType="Notify"
                   name="TableOrViewName"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."dimProducto"</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dimProducto"</property>
                 <property
                   dataType="System.Int32"
                   description="Especifique el número de filas por lote. El valor predeterminado es 0, que utiliza el mismo tamaño que el búfer interno de SSIS. "
@@ -858,8 +827,8 @@ WHERE d.MonedaId IS NULL;</property>
               <connections>
                 <connection
                   refId="Package\dimProducto\dimProducto.Connections[IDbConnection]"
-                  connectionManagerID="{0D89CDD0-94A7-482B-A70C-6D6CBD5D22E9}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-QKLB3IL.BancoDBdw]"
+                  connectionManagerID="{9185ED63-1951-47CA-888E-B07E63BC64AB}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BancoDBdw]"
                   description="Administrador de conexiones administrado"
                   name="IDbConnection" />
               </connections>
@@ -919,10 +888,6 @@ WHERE d.MonedaId IS NULL;</property>
                       dataType="wstr"
                       length="32"
                       name="Categoria" />
-                    <externalMetadataColumn
-                      refId="Package\dimProducto\dimProducto.Inputs[Entrada de destino de ADO NET].ExternalColumns[MonedaId]"
-                      dataType="i8"
-                      name="MonedaId" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -996,8 +961,8 @@ WHERE d.ProductoId IS NULL;</property>
               <connections>
                 <connection
                   refId="Package\dimProducto\Origen de ADO NET.Connections[IDbConnection]"
-                  connectionManagerID="{E5877996-348E-4015-8FFD-078DFBB6E1AD}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-QKLB3IL.BancoDB]"
+                  connectionManagerID="{6B26A152-CC3D-454D-AFF2-1BD4C2E1E1C7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BancoDB]"
                   description="Administrador de conexiones administrado"
                   name="IDbConnection" />
               </connections>
@@ -1169,25 +1134,25 @@ WHERE d.ProductoId IS NULL;</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
         <NodeLayout
-          Size="132.8,41.6"
+          Size="133,42"
           Id="Package\dimMoneda"
           TopLeft="119.84127009638,290.673202359593" />
         <NodeLayout
-          Size="137.6,41.6"
+          Size="138,42"
           Id="Package\dimProducto"
-          TopLeft="112.698412938318,219.699346239145" />
+          TopLeft="545.698412938318,352.699346239145" />
         <NodeLayout
-          Size="130.4,41.6"
+          Size="176,42"
+          Id="Package\dimSectorEconomico"
+          TopLeft="298.428572038303,358.317646848351" />
+        <NodeLayout
+          Size="130,42"
           Id="Package\dimTiempo"
           TopLeft="528.571429696619,129.99999988605" />
         <NodeLayout
-          Size="128,41.6"
+          Size="128,42"
           Id="Package\dimCliente"
           TopLeft="288.571429185721,213.058823367201" />
-        <NodeLayout
-          Size="176,41.6"
-          Id="Package\dimSectorEconomico"
-          TopLeft="286.428572038303,287.317646848351" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -1197,39 +1162,27 @@ WHERE d.ProductoId IS NULL;</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="134.4,41.6"
+          Size="135,42"
           Id="Package\dimMoneda\DimMoneda"
-          TopLeft="259.523810076268,412.603921311681" />
+          TopLeft="248.523810076268,247.603921311681" />
         <NodeLayout
-          Size="172,41.6"
+          Size="172,42"
           Id="Package\dimMoneda\Origen de ADO NET"
-          TopLeft="249.285714816378,136.882352821194" />
+          TopLeft="235.285714816378,137.882352821194" />
         <EdgeLayout
           Id="Package\dimMoneda.Paths[Salida de origen de ADO NET]"
-          TopLeft="335.285714816378,178.482352821194">
+          TopLeft="318.654762446323,179.882352821194">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-8.56190474011044,234.121568490488"
+              EndConnector="0,67.721568490487"
               Start="0,0"
-              End="-8.56190474011044,226.621568490488">
+              End="0,60.221568490487">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,113.060784245244" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,113.060784245244"
-                    Point2="0,117.060784245244"
-                    Point3="-4,117.060784245244" />
-                  <mssgle:LineSegment
-                    End="-4.56190474011044,117.060784245244" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-4.56190474011044,117.060784245244"
-                    Point2="-8.56190474011044,117.060784245244"
-                    Point3="-8.56190474011044,121.060784245244" />
-                  <mssgle:LineSegment
-                    End="-8.56190474011044,226.621568490488" />
+                    End="0,60.221568490487" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1263,39 +1216,39 @@ WHERE d.ProductoId IS NULL;</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="137.6,41.6"
+          Size="138,42"
           Id="Package\dimProducto\dimProducto"
-          TopLeft="397.999994069338,280.999995812774" />
+          TopLeft="451.999994069338,274.999995812774" />
         <NodeLayout
-          Size="172,41.6"
+          Size="172,42"
           Id="Package\dimProducto\Origen de ADO NET"
           TopLeft="407.999993920326,105.999998420477" />
         <EdgeLayout
           Id="Package\dimProducto.Paths[Salida de origen de ADO NET]"
-          TopLeft="493.999993920326,147.599998420477">
+          TopLeft="493.999993920326,147.999998420477">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-27.199999850988,133.399997392297"
+              EndConnector="27.0000001490121,126.999997392297"
               Start="0,0"
-              End="-27.199999850988,125.899997392297">
+              End="27.0000001490121,119.499997392297">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,62.6999986961485" />
+                    End="0,59.4999986961485" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,62.6999986961485"
-                    Point2="0,66.6999986961485"
-                    Point3="-4,66.6999986961485" />
+                    Point1="0,59.4999986961485"
+                    Point2="0,63.4999986961485"
+                    Point3="4,63.4999986961485" />
                   <mssgle:LineSegment
-                    End="-23.199999850988,66.6999986961485" />
+                    End="23.0000001490121,63.4999986961485" />
                   <mssgle:CubicBezierSegment
-                    Point1="-23.199999850988,66.6999986961485"
-                    Point2="-27.199999850988,66.6999986961485"
-                    Point3="-27.199999850988,70.6999986961485" />
+                    Point1="23.0000001490121,63.4999986961485"
+                    Point2="27.0000001490121,63.4999986961485"
+                    Point3="27.0000001490121,67.4999986961485" />
                   <mssgle:LineSegment
-                    End="-27.199999850988,125.899997392297" />
+                    End="27.0000001490121,119.499997392297" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1367,39 +1320,27 @@ WHERE d.ProductoId IS NULL;</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="172,41.6"
+          Size="128,42"
+          Id="Package\dimCliente\dimCliente"
+          TopLeft="379.999994620681,188.999995276332" />
+        <NodeLayout
+          Size="172,42"
           Id="Package\dimCliente\Origen de ADO NET"
           TopLeft="355.999994695187,53.9999991953373" />
-        <NodeLayout
-          Size="128,41.6"
-          Id="Package\dimCliente\dimCliente"
-          TopLeft="360.999994620681,316.999995276332" />
         <EdgeLayout
           Id="Package\dimCliente.Paths[Salida de origen de ADO NET]"
-          TopLeft="441.999994695187,95.5999991953373">
+          TopLeft="442.999994657934,95.9999991953373">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-17.0000000745058,221.399996080995"
+              EndConnector="0,92.9999960809947"
               Start="0,0"
-              End="-17.0000000745058,213.899996080995">
+              End="0,85.4999960809947">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,106.699998040497" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,106.699998040497"
-                    Point2="0,110.699998040497"
-                    Point3="-4,110.699998040497" />
-                  <mssgle:LineSegment
-                    End="-13.0000000745058,110.699998040497" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-13.0000000745058,110.699998040497"
-                    Point2="-17.0000000745058,110.699998040497"
-                    Point3="-17.0000000745058,114.699998040497" />
-                  <mssgle:LineSegment
-                    End="-17.0000000745058,213.899996080995" />
+                    End="0,85.4999960809947" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1412,7 +1353,7 @@ WHERE d.ProductoId IS NULL;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\dimCliente\Origen de ADO NET">
+    design-time-name="Package\dimCliente\dimCliente">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1420,7 +1361,7 @@ WHERE d.ProductoId IS NULL;</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\dimCliente\dimCliente">
+    design-time-name="Package\dimCliente\Origen de ADO NET">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
